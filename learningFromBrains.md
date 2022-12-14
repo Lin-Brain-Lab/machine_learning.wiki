@@ -4,10 +4,11 @@ Research question
 Can we create a dictionary of the brain's connectome at each time point that includes information not included by the DIFUMO system (https://www.sciencedirect.com/science/article/pii/S1053811920306121)?
 
 Proposed solutions
-We will train an encoder in a self supervised representation learning style. We will then pass n (n>1024 hopefully) samples through this encoder with no masking and choose the 1024 encoded samples that best represent the set of n encoded samples. Perhaps PCA or such a technology can be experimented with instead of choosing 1024 samples.
+We will train an encoder in a self supervised representation learning style (SSRL). We will then pass n (n>1024 hopefully) samples through this encoder with no masking and choose the 1024 encoded samples that best represent the set of n encoded samples. Perhaps PCA or such a technology can be experimented with instead of choosing 1024 samples.
 
 Pipeline Summary
-We leverage the learningfrombrains (https://arxiv.org/pdf/2206.11417.pdf) repo which uses DIFUMO in a Casual Sequence Modeling (CSM) training style on a gpt-2 transformer. The downstream performance of this transformer will hopefully increase, indicating that new information was brought in by our dictionary implementation.
+We leverage the learningfrombrains (https://arxiv.org/pdf/2206.11417.pdf) repo which uses DIFUMO in a Casual Sequence Modeling (CSM) training style on a gpt-2 transformer. The downstream performance of this transformer will hopefully increase, indicating that new information was brought in by our dictionary implementation. Whenever a sample is loaded into preprocessing, its meta information if used to call in a corresponding sample from the encoder.
+The encoder is trained in a SSRL fashion with a context prediction task, masking the sample and then training off the MSE. The SSRL is taken from a personal project (https://github.com/UnResolvedExpression/SelfSupervisedFeatureLearning).
 
 Pipeline
 Upstream training
