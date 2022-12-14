@@ -8,7 +8,7 @@ We will train an encoder in a self supervised representation learning style (SSR
 
 Pipeline Summary
 We leverage the learningfrombrains (https://arxiv.org/pdf/2206.11417.pdf) repo which uses DIFUMO in a Casual Sequence Modeling (CSM) training style on a gpt-2 transformer. The downstream performance of this transformer will hopefully increase, indicating that new information was brought in by our dictionary implementation. Whenever a sample is loaded into preprocessing, its meta information if used to call in a corresponding sample from the encoder.
-The encoder is trained in a SSRL fashion with a context prediction task, masking the sample and then training off the MSE. The SSRL is taken from a personal project (https://github.com/UnResolvedExpression/SelfSupervisedFeatureLearning).
+The encoder is trained in a SSRL fashion with a context prediction task, masking the sample and then training off the MSE. The SSRL is taken from a personal project (https://github.com/UnResolvedExpression/SelfSupervisedFeatureLearning). That repo includes a README that explains the project as well.
 
 Pipeline
 Upstream training
@@ -55,6 +55,68 @@ return self.fit().transform(imgs, confounds=confounds,
 Troubleshooting tickets
 
 Daily update Blog
+14/12/22
+Today I tried to install pytorch and ran out of memory to do so. I tried to run the upstream training but it seemed that I could not access my enviroment
+(LFBplswork) [mmajjani@lin2 learning-from-brains]$ python upstreamRun.py
+Traceback (most recent call last):
+  File "/space_lin2/mmajjani/learning-from-brains/scripts/train.py", line 53, in <module>
+    from src.batcher import make_batcher
+  File "/space_lin2/mmajjani/learning-from-brains/scripts/../src/__init__.py", line 3, in <module>
+    from src import batcher
+  File "/space_lin2/mmajjani/learning-from-brains/scripts/../src/batcher/__init__.py", line 1, in <module>
+    from src.batcher.make import make_batcher
+  File "/space_lin2/mmajjani/learning-from-brains/scripts/../src/batcher/make.py", line 3, in <module>
+    from src.batcher.base import BaseBatcher
+  File "/space_lin2/mmajjani/learning-from-brains/scripts/../src/batcher/base.py", line 9, in <module>
+    from src.ni import ni
+  File "/space_lin2/mmajjani/learning-from-brains/scripts/../src/ni.py", line 17, in <module>
+    import mne
+  File "/home/mmajjani/.conda/envs/LFBplswork/lib/python3.9/site-packages/mne/__init__.py", line 22, in <module>
+    from .utils import (set_log_level, set_log_file, verbose, set_config,
+  File "/home/mmajjani/.conda/envs/LFBplswork/lib/python3.9/site-packages/mne/utils/__init__.py", line 9, in <module>
+    from .check import (check_fname, check_version, check_random_state,
+  File "/home/mmajjani/.conda/envs/LFBplswork/lib/python3.9/site-packages/mne/utils/check.py", line 20, in <module>
+    from ..fixes import _median_complex, _compare_version
+  File "/home/mmajjani/.conda/envs/LFBplswork/lib/python3.9/site-packages/mne/fixes.py", line 978, in <module>
+    def bincount(x, weights, minlength):  # noqa: D103
+  File "/home/mmajjani/.conda/envs/LFBplswork/lib/python3.9/site-packages/numba/core/decorators.py", line 214, in wrapper
+    disp.enable_caching()
+  File "/home/mmajjani/.conda/envs/LFBplswork/lib/python3.9/site-packages/numba/core/dispatcher.py", line 812, in enable_caching
+    self._cache = FunctionCache(self.py_func)
+  File "/home/mmajjani/.conda/envs/LFBplswork/lib/python3.9/site-packages/numba/core/caching.py", line 610, in __init__
+    self._impl = self._impl_class(py_func)
+  File "/home/mmajjani/.conda/envs/LFBplswork/lib/python3.9/site-packages/numba/core/caching.py", line 347, in __init__
+    raise RuntimeError("cannot cache function %r: no locator available "
+RuntimeError: cannot cache function 'bincount': no locator available for file '/home/mmajjani/.conda/envs/LFBplswork/lib/python3.9/site-packages/mne/fixes.py'
+Here is the error
+I tried to get an upstream trained model so I could try some downstream training tomorrow, though I got this error
+Traceback (most recent call last):
+  File "C:\Users\ghait\Repos\learningFromBrains\learning-from-brains\scripts\train.py", line 1087, in <module>
+    trainer = train()
+  File "C:\Users\ghait\Repos\learningFromBrains\learning-from-brains\scripts\train.py", line 294, in train
+    test_prediction = trainer.predict(test_dataset)
+  File "C:\Users\ghait\miniconda3\envs\lFB\lib\site-packages\transformers\trainer.py", line 2282, in predict
+    output = eval_loop(
+  File "C:\Users\ghait\miniconda3\envs\lFB\lib\site-packages\transformers\trainer.py", line 2382, in evaluation_loop
+    loss, logits, labels = self.prediction_step(model, inputs, prediction_loss_only, ignore_keys=ignore_keys)
+  File "C:\Users\ghait\Repos\learningFromBrains\learning-from-brains\scripts\..\src\trainer\base.py", line 30, in prediction_step
+    (loss, outputs) = self.compute_loss(
+  File "C:\Users\ghait\Repos\learningFromBrains\learning-from-brains\scripts\..\src\trainer\base.py", line 65, in compute_loss
+    (losses, outputs) = model.compute_loss(
+  File "C:\Users\ghait\Repos\learningFromBrains\learning-from-brains\scripts\..\src\model.py", line 132, in compute_loss
+    (outputs, batch) = self.forward(
+  File "C:\Users\ghait\Repos\learningFromBrains\learning-from-brains\scripts\..\src\model.py", line 191, in forward
+    batch = self.prep_batch(batch=batch)
+  File "C:\Users\ghait\Repos\learningFromBrains\learning-from-brains\scripts\..\src\model.py", line 157, in prep_batch
+    return self.embedder.prep_batch(batch=dict(batch))
+    return self.mask_inputs(batch=batch_out)
+  File "C:\Users\ghait\Repos\learningFromBrains\learning-from-brains\scripts\..\src\embedder\csm.py", line 82, in mask_inputs
+    [
+  File "C:\Users\ghait\Repos\learningFromBrains\learning-from-brains\scripts\..\src\embedder\csm.py", line 83, in <listcomp>
+    torch.randint(
+RuntimeError: random_ expects 'from' to be less than 'to', but got from=1 >= to=1
+I think I might have gotten the model trained nonetheless. I will see tomorrow.
+
 
 
 
