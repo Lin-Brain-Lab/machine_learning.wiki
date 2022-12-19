@@ -308,3 +308,183 @@ So that stalled out because
 so I deleted my old enviroments that did not work anymore anyway, but that did not free up enough memory to move the anaconda folder, or to create a new base enviroment. So I just deleted all of anaconda (which was 26GB) and I will try again with miniconda. Though as I remember, miniconda is only 3gb smaller so, lets hope something changes.
 ![image](https://user-images.githubusercontent.com/50681161/208530123-c9e19216-cd52-45e1-a000-33236327b312.png)
 
+I tried running with LFBplswork and found that pytorch was not installed. So I installed it, but it was still not installed.
+'''
+ModuleNotFoundError: No module named 'torchviz'
+(LFBplswork) [mmajjani@lin2 learning-from-brains]$ conda install pytorch torchvision torchaudio pytorch-cuda=11.6 -c pytorch -c nvidia
+Collecting package metadata: /
+done
+Solving environment: |
+The environment is inconsistent, please check the package plan carefully
+The following packages are causing the inconsistency:
+
+  - conda-forge/noarch::terminado==0.17.1=pyh41d4057_0
+  - conda-forge/noarch::jupyter_server_terminals==0.4.2=pyhd8ed1ab_0
+  - conda-forge/noarch::ipython==8.7.0=pyh41d4057_0
+  - conda-forge/noarch::ipykernel==6.19.2=pyh210e3f2_0
+  - conda-forge/noarch::jupyter_server==2.0.1=pyhd8ed1ab_0
+  - conda-forge/noarch::ipywidgets==8.0.3=pyhd8ed1ab_0
+  - conda-forge/noarch::jupyter_console==6.4.4=pyhd8ed1ab_0
+  - conda-forge/noarch::notebook-shim==0.2.2=pyhd8ed1ab_0
+  - conda-forge/noarch::qtconsole-base==5.4.0=pyha770c72_0
+  - conda-forge/noarch::ipyevents==2.0.1=pyhd8ed1ab_0
+  - conda-forge/noarch::nbclassic==0.4.8=pyhd8ed1ab_0
+  - conda-forge/noarch::qtconsole==5.4.0=pyhd8ed1ab_0
+  - conda-forge/noarch::notebook==6.5.2=pyha770c72_1
+  - conda-forge/linux-64::jupyter==1.0.0=py39hf3d152e_8
+  - conda-forge/noarch::ipycanvas==0.13.1=pyhd8ed1ab_0
+  - conda-forge/noarch::ipyvtklink==0.2.2=pyhd8ed1ab_0
+  - conda-forge/linux-64::mne==1.2.3=ha770c72_0
+done
+
+## Package Plan ##
+
+  environment location: /home/mmajjani/.conda/envs/LFBplswork
+
+  added / updated specs:
+    - pytorch
+    - pytorch-cuda=11.6
+    - torchaudio
+    - torchvision
+
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    cuda-11.6.1                |                0           1 KB  nvidia
+    cuda-libraries-11.6.1      |                0           1 KB  nvidia
+    cuda-libraries-dev-11.6.1  |                0           2 KB  nvidia
+    cuda-runtime-11.6.1        |                0           1 KB  nvidia
+    cuda-toolkit-11.6.1        |                0           1 KB  nvidia
+    cuda-tools-11.6.1          |                0           1 KB  nvidia
+    cuda-visual-tools-11.6.1   |                0           1 KB  nvidia
+    libcublas-11.9.2.110       |       h5e84587_0       300.8 MB  nvidia
+    libcublas-dev-11.9.2.110   |       h5c901ab_0       310.9 MB  nvidia
+    libcufft-10.7.1.112        |       hf425ae0_0        93.6 MB  nvidia
+    libcufft-dev-10.7.1.112    |       ha5ce4c0_0       197.2 MB  nvidia
+    libcusolver-11.3.4.124     |       h33c3c4e_0        87.0 MB  nvidia
+    libcusolver-dev-11.3.4.124 |       h203c794_0        57.6 MB  nvidia
+    libcusparse-11.7.2.124     |       h7538f96_0       160.9 MB  nvidia
+    libcusparse-dev-11.7.2.124 |       hbbe9722_0       328.9 MB  nvidia
+    libnpp-11.6.3.124          |       hd2722f0_0       118.4 MB  nvidia
+    libnpp-dev-11.6.3.124      |       h3c42840_0       115.6 MB  nvidia
+    libnvjpeg-11.6.2.124       |       hd473ad6_0         2.3 MB  nvidia
+    libnvjpeg-dev-11.6.2.124   |       hb5906b9_0         2.0 MB  nvidia
+    pytorch-1.13.1             |py3.9_cuda11.6_cudnn8.3.2_0        1.27 GB  pytorch
+    pytorch-cuda-11.6          |       h867d48c_1           3 KB  pytorch
+    torchaudio-0.13.1          |       py39_cu116         6.5 MB  pytorch
+    torchvision-0.14.1         |       py39_cu116         7.6 MB  pytorch
+    ------------------------------------------------------------
+                                           Total:        3.02 GB
+
+The following NEW packages will be INSTALLED:
+
+  torchvision        pytorch/linux-64::torchvision-0.14.1-py39_cu116
+
+The following packages will be UPDATED:
+
+  pytorch                1.13.0-py3.9_cuda11.6_cudnn8.3.2_0 --> 1.13.1-py3.9_cuda11.6_cudnn8.3.2_0
+  pytorch-cuda                              11.6-h867d48c_0 --> 11.6-h867d48c_1
+  torchaudio                              0.13.0-py39_cu116 --> 0.13.1-py39_cu116
+
+The following packages will be DOWNGRADED:
+
+  cuda                                             11.6.2-0 --> 11.6.1-0
+  cuda-libraries                                   11.6.2-0 --> 11.6.1-0
+  cuda-libraries-dev                               11.6.2-0 --> 11.6.1-0
+  cuda-runtime                                     11.6.2-0 --> 11.6.1-0
+  cuda-toolkit                                     11.6.2-0 --> 11.6.1-0
+  cuda-tools                                       11.6.2-0 --> 11.6.1-0
+  cuda-visual-tools                                11.6.2-0 --> 11.6.1-0
+  libcublas                                     11.11.3.6-0 --> 11.9.2.110-h5e84587_0
+  libcublas-dev                                 11.11.3.6-0 --> 11.9.2.110-h5c901ab_0
+  libcufft                                      10.9.0.58-0 --> 10.7.1.112-hf425ae0_0
+  libcufft-dev                                  10.9.0.58-0 --> 10.7.1.112-ha5ce4c0_0
+  libcusolver                                   11.4.1.48-0 --> 11.3.4.124-h33c3c4e_0
+  libcusolver-dev                               11.4.1.48-0 --> 11.3.4.124-h203c794_0
+  libcusparse                                   11.7.5.86-0 --> 11.7.2.124-h7538f96_0
+  libcusparse-dev                               11.7.5.86-0 --> 11.7.2.124-hbbe9722_0
+  libnpp                                        11.8.0.86-0 --> 11.6.3.124-hd2722f0_0
+  libnpp-dev                                    11.8.0.86-0 --> 11.6.3.124-h3c42840_0
+  libnvjpeg                                     11.9.0.86-0 --> 11.6.2.124-hd473ad6_0
+  libnvjpeg-dev                                 11.9.0.86-0 --> 11.6.2.124-hb5906b9_0
+
+
+Proceed ([y]/n)?
+
+Downloading and Extracting Packages
+pytorch-cuda-11.6    | 3 KB      | ############################################################################# | 100%
+torchaudio-0.13.1    | 6.5 MB    | ############################################################################# | 100%
+libcusparse-dev-11.7 | 328.9 MB  | ############################################################################# | 100%
+libcusolver-dev-11.3 | 57.6 MB   | ############################################################################# | 100%
+libnvjpeg-11.6.2.124 | 2.3 MB    | ############################################################################# | 100%
+libnvjpeg-dev-11.6.2 | 2.0 MB    | ############################################################################# | 100%
+libnpp-dev-11.6.3.12 | 115.6 MB  | ############################################################################# | 100%
+libcublas-11.9.2.110 | 300.8 MB  | ############################################################################# | 100%
+libcusolver-11.3.4.1 | 87.0 MB   | ############################################################################# | 100%
+cuda-libraries-11.6. | 1 KB      | ############################################################################# | 100%
+cuda-tools-11.6.1    | 1 KB      | ############################################################################# | 100%
+cuda-11.6.1          | 1 KB      | ############################################################################# | 100%
+libcusparse-11.7.2.1 | 160.9 MB  | ############################################################################# | 100%
+cuda-visual-tools-11 | 1 KB      | ############################################################################# | 100%
+pytorch-1.13.1       | 1.27 GB   | ############################################################################# | 100%
+cuda-libraries-dev-1 | 2 KB      | ############################################################################# | 100%
+libnpp-11.6.3.124    | 118.4 MB  | ############################################################################# | 100%
+cuda-toolkit-11.6.1  | 1 KB      | ############################################################################# | 100%
+libcufft-dev-10.7.1. | 197.2 MB  | ############################################################################# | 100%
+cuda-runtime-11.6.1  | 1 KB      | ############################################################################# | 100%
+libcufft-10.7.1.112  | 93.6 MB   | ############################################################################# | 100%
+torchvision-0.14.1   | 7.6 MB    | ############################################################################# | 100%
+libcublas-dev-11.9.2 | 310.9 MB  | ############################################################################# | 100%
+Preparing transaction: done
+Verifying transaction: done
+Executing transaction: done
+(LFBplswork) [mmajjani@lin2 learning-from-brains]$
+(LFBplswork) [mmajjani@lin2 learning-from-brains]$
+(LFBplswork) [mmajjani@lin2 learning-from-brains]$
+(LFBplswork) [mmajjani@lin2 learning-from-brains]$
+(LFBplswork) [mmajjani@lin2 learning-from-brains]$ python upstreamRun.py
+2022-12-19 17:51:48.812584: I tensorflow/stream_executor/platform/default/dso_loader.cc:49] Successfully opened dynamic library libcudart.so.10.1
+Traceback (most recent call last):
+  File "/space_lin2/mmajjani/learning-from-brains/scripts/train.py", line 53, in <module>
+    from src.batcher import make_batcher
+  File "/space_lin2/mmajjani/learning-from-brains/scripts/../src/__init__.py", line 8, in <module>
+    from src import tools
+  File "/space_lin2/mmajjani/learning-from-brains/scripts/../src/tools/__init__.py", line 4, in <module>
+    from src.tools.visualize import plot_model_graph
+  File "/space_lin2/mmajjani/learning-from-brains/scripts/../src/tools/visualize.py", line 3, in <module>
+    from torchviz import make_dot
+ModuleNotFoundError: No module named 'torchviz'
+'''
+
+
+
+
+Why is the validation pipeline not working?
+Going through the code, the validation data follows the training data up until the point it is sent to the transformers library
+
+'''python
+    trainer = Trainer(
+        args=trainer_args,
+        model_init=model_init,
+        train_dataset=train_dataset,
+        eval_dataset=validation_dataset,
+        data_collator=data_collator,
+        compute_metrics=compute_metrics,
+        optimizers=optimizers,
+        is_deepspeed=is_deepspeed
+    )
+'''
+Here all the inputs seem to disapere, but I think that through **kwargs they are passed to the super method transformer.Trainer (which is the library)
+'''python
+class Trainer(transformers.Trainer):
+    def __init__(
+        self,
+        is_deepspeed: bool = False,
+        **kwargs
+        ) -> None:
+        super().__init__(**kwargs)
+        self.name = "Trainer"
+        self.is_deepspeed = is_deepspeed
+'''
