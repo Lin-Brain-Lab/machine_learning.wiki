@@ -294,4 +294,11 @@ def split_tarfile_paths_train_val(
 '''
 Hence, I rule out the possibility of it being one sample that is of a different size. Perhaps the validation training runs on different settings than what is specified by the training command or what I hijacked with my config file. I think I will create another "pipeline analysis" for this wiki of the validation work tomorrow to see how it is different.
 
+19/12/22
+Super duper plan for installing my environment packages
+1. try again installing mne with mamba first, then everything else since the mamba comand for mne has "override channels"
+2. try screen installing mne through pip, then conda (which I find to be slower in general)
+3. try installing into space_lin2 if I can modify the bashrc to accept that
+4. copy the enviroment  folder from Dr Lin and see if that works.
+5. Hope no one is on christmas break and ask them for an hour meeting
 
