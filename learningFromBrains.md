@@ -302,3 +302,9 @@ Super duper plan for installing my environment packages
 4. copy the enviroment  folder from Dr Lin and see if that works.
 5. Hope no one is on christmas break and ask them for an hour meeting
 
+So that stalled out because
+1. I did not have a base enviroment, for some reason
+2. I did not have memory in my home folder
+so I deleted my old enviroments that did not work anymore anyway, but that did not free up enough memory to move the anaconda folder, or to create a new base enviroment. So I just deleted all of anaconda (which was 26GB) and I will try again with miniconda. Though as I remember, miniconda is only 3gb smaller so, lets hope something changes.
+![image](https://user-images.githubusercontent.com/50681161/208530123-c9e19216-cd52-45e1-a000-33236327b312.png)
+
