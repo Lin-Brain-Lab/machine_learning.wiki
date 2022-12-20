@@ -488,3 +488,23 @@ class Trainer(transformers.Trainer):
         self.name = "Trainer"
         self.is_deepspeed = is_deepspeed
 '''
+
+20/12/22
+Following this command
+'''bash
+ fslregister --s sub-02 --mov sub-02/ses-a1/anat/sub-02_ses-a1_T1w.nii.gz --reg ./register.dat --maxangle 70 --initxfm
+'''
+we get this error
+'''bash
+ERROR: cannot find /space_lin2/mmajjani/ds002105/sub-02/mri/brainmask
+itxfm1/anat/sub-02_ses-a1_T1w.nii.gz --reg ./register.dat --maxangle 70 --in
+'''
+I did not find any mri/brainmask or anything similar to that.
+To get here I followed these tutorials https://surfer.nmr.mgh.harvard.edu/fswiki/MultiModalTutorialV6.0/MultiModalRegistration
+https://surfer.nmr.mgh.harvard.edu/fswiki/SetupConfiguration_Linux
+I found that the .chrsc file did not update. I had to type the source and setenv stuff myself. I copied the setup folder from Dr. Lin which contained sri-env.csh . Thankfully, that did not seem to need modification. 
+'''bash
+Note: FreeSurfer environment is needed to access tkmedit from mne_analyze. 
+'''
+Hopefully this is not a problem.
+I managed to multi task a few environments (I put them onto LFBplswork using pip install. I gave up on using conda for any actual installing). I will have to create a config /run script tomorrow that loads in the appropriate paths.
