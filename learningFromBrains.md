@@ -508,3 +508,17 @@ Note: FreeSurfer environment is needed to access tkmedit from mne_analyze.
 '''
 Hopefully this is not a problem.
 I managed to multi task a few environments (I put them onto LFBplswork using pip install. I gave up on using conda for any actual installing). I will have to create a config /run script tomorrow that loads in the appropriate paths.
+
+21/12/22
+'''bash
+Traceback (most recent call last):
+  File "/space_lin2/mmajjani/learningFromBrains/learning-from-brains/scripts/train.py", line 1087, in <module>
+    trainer = train()
+  File "/space_lin2/mmajjani/learningFromBrains/learning-from-brains/scripts/train.py", line 246, in train
+    trainer = make_trainer(
+  File "/space_lin2/mmajjani/learningFromBrains/learning-from-brains/scripts/../src/trainer/make.py", line 168, in make_trainer
+    trainer_args = TrainingArguments(
+TypeError: __init__() got an unexpected keyword argument 'optim'
+'''
+This is today's error. I adjusted some paths to work relative to the base directory. After that I was met with this error. 
+I shifted to updating things with git pull/fetch rather then copying files over. When I later tried to replace the files by hand, I noticed that the files on my computer were consistently larger.
