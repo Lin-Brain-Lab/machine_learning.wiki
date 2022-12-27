@@ -651,3 +651,10 @@ def make_trainer(
 '''
 This is today's error. I adjusted some paths to work relative to the base directory. After that I was met with this error. 
 I shifted to updating things with git pull/fetch rather then copying files over. When I later tried to replace the files by hand, I noticed that the files on my computer were consistently larger. For clarity, there is no error when I run the code on my computer. Looking at the code, I do not really get the point of the first block considering that the train.py has these same hard coded arguments trying to be passed through.
+
+
+27/12/22
+Today I wanted to check on the training I had set last week.
+![image](https://user-images.githubusercontent.com/50681161/209683635-ccc3b737-d56a-4172-8d39-642a80a3f887.png)
+The result can be captured by this "screen" image which is unfortunately not scrollable.
+Perhaps I can simply accommodate this clean, detrend thing as I did with other variations, or maybe I need a more robust system that takes in all file paths and uses paths that contain some phrases such as 100307 and REST rather than match an exact path.
