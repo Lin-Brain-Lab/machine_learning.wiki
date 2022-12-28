@@ -658,3 +658,6 @@ Today I wanted to check on the training I had set last week.
 ![image](https://user-images.githubusercontent.com/50681161/209683635-ccc3b737-d56a-4172-8d39-642a80a3f887.png)
 The result can be captured by this "screen" image which is unfortunately not scrollable.
 Perhaps I can simply accommodate this clean, detrend thing as I did with other variations, or maybe I need a more robust system that takes in all file paths and uses paths that contain some phrases such as 100307 and REST rather than match an exact path.
+
+28/12/22
+Today we set the SSRL to train on all the hcp data, left side and right side. I put in some variable masking as I was torn between having a conservative or larger mask. It can be noted that this configuration takes four hours an epoch.
