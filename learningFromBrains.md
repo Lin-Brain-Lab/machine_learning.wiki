@@ -663,11 +663,19 @@ Perhaps I can simply accommodate this clean, detrend thing as I did with other v
 Today we set the SSRL to train on all the hcp data, left side and right side. I put in some variable masking as I was torn between having a conservative or larger mask. It can be noted that this configuration takes four hours an epoch.
 
 29/12/22
+Today we started training the upstream model using the new encoder
 
 30/12/22
+The model crashed a few thousand samples in when a filename had phrases such as "detrend." I revised the data loader with Glob so as to avoid similar issues.
 
 2/1/23
 {'masking_loss': tensor(0.5333, device='cuda:0'), 'loss': tensor(0.5333, device='cuda:0')}
 100%|█████████████████████████████████████████████████████████████████████████████| 1000/1000 [1:37:15<00:00,  5.84s/it]
 This is the result of training the upstream model on all the data. The data loader seemed to work. I will continue updating the model to accept both halves. From there, I may train an encoder on the unprocessed fmri data just in case we are not able to convert the downstream dataset to stc files. It may be a better decision to just swap the downstream dataset, but then I would have to convert it to the difumo tar files. 
+
+3/1/23
+we start today with this error from yesterday 
+    fmriData=fmriData[:,int(sample)]
+TypeError: memoryview: invalid slice key
+Even though all we are changing is the : dimension size. After sleeping on it, I suspect that through np.concat this is now a numpy array as opposed to whatever it used to be is no longer happy with this arrangement.
 
