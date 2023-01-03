@@ -672,6 +672,7 @@ The model crashed a few thousand samples in when a filename had phrases such as 
 {'masking_loss': tensor(0.5333, device='cuda:0'), 'loss': tensor(0.5333, device='cuda:0')}
 100%|█████████████████████████████████████████████████████████████████████████████| 1000/1000 [1:37:15<00:00,  5.84s/it]
 This is the result of training the upstream model on all the data. The data loader seemed to work. I will continue updating the model to accept both halves. From there, I may train an encoder on the unprocessed fmri data just in case we are not able to convert the downstream dataset to stc files. It may be a better decision to just swap the downstream dataset, but then I would have to convert it to the difumo tar files. 
+Today I also wrote a filtering process into the earliest point of the dataloader for the algorithm as some files were still going unpaired and the model called me out with an assertion error when I tried to remove samples from the batch.
 
 3/1/23
 we start today with this error from yesterday 
