@@ -680,3 +680,18 @@ we start today with this error from yesterday
 TypeError: memoryview: invalid slice key
 Even though all we are changing is the : dimension size. After sleeping on it, I suspect that through np.concat this is now a numpy array as opposed to whatever it used to be is no longer happy with this arrangement.
 
+3/1/23
+I ran the upstream paradigm on one training step (that would be a btach of 256 samples). I will now leave the model to run on a thousand and see if I can figure something out for the downstream training in the mean time. 
+{'eval_loss': 0.6885608434677124, 'eval_runtime': 143.5294, 'eval_samples_per_second': 1.784, 'eval_steps_per_second': 0.007, 'epoch': 1.0}
+100%|███████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [06:26<00:00, 242.89s/itSaving model checkpoint to results/models/upstream/HCP/GPT_lrs-4_hds-12_embd-768_train-CSM_lr-0001_bs-256_drp-01_2023-01-04_14-10-14/checkpoint-1
+Trainer.model is not a `PreTrainedModel`, only saving its state dict.
+
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+{'train_runtime': 386.8805, 'train_samples_per_second': 0.662, 'train_steps_per_second': 0.003, 'train_loss': 0.6804746389389038, 'epoch': 1.0}
+100%|███████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [06:26<00:00, 386.88s/it]
+Saving model checkpoint to results/models/upstream/HCP/GPT_lrs-4_hds-12_embd-768_train-CSM_lr-0001_bs-256_drp-01_2023-01-04_14-10-14/model_final
+Trainer.model is not a `PreTrainedModel`, only saving its state dict.
+(LFBplswork) [mmajjani@lin2 learning-from-brains]$
