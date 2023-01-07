@@ -695,3 +695,63 @@ Training completed. Do not forget to share your model on huggingface.co/models =
 Saving model checkpoint to results/models/upstream/HCP/GPT_lrs-4_hds-12_embd-768_train-CSM_lr-0001_bs-256_drp-01_2023-01-04_14-10-14/model_final
 Trainer.model is not a `PreTrainedModel`, only saving its state dict.
 (LFBplswork) [mmajjani@lin2 learning-from-brains]$
+
+7/1/23
+This is the output of the double sided stc upstream training
+'''
+{'masking_loss': tensor(0.4052, device='cuda:0'), 'loss': tensor(0.4052, device='cuda:0')}
+                                                                                                                        {'eval_loss': 0.40206581354141235, 'eval_runtime': 9469.5604, 'eval_samples_per_second': 2.703, 'eval_steps_per_second': 0.011, 'epoch': 1.0}
+100%|███████████████████████████████████████████████████████████████████████████████████████| 1000/1000 [55:43:51<00:00, 83.74s/it]                                                                                                             Saving model checkpoint to results/models/upstream/HCP/GPT_lrs-4_hds-12_embd-768_train-CSM_lr-0001_bs-256_drp-01_2023-01-04_14-24-23/checkpoint-1000
+Trainer.model is not a `PreTrainedModel`, only saving its state dict.
+
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+                                                                                                                        {'train_runtime': 200632.2647, 'train_samples_per_second': 1.276, 'train_steps_per_second': 0.005, 'train_loss': 0.42835482966899874, 'epoch': 1.0}
+100%|███████████████████████████████████████████████████████████████████████████████████████| 1000/1000 [55:43:52<00:00,100%|██████████████████████████████████████████████████████████████████████████████████████| 1000/1000 [55:43:52<00:00, 200.63s/it]
+Saving model checkpoint to results/models/upstream/HCP/GPT_lrs-4_hds-12_embd-768_train-CSM_lr-0001_bs-256_drp-01_2023-01-04_14-24-23/model_final
+'''
+
+The 3D encoder I trained worked, but crashed on a saveimage which I had left in
+'''
+Epoch 0 Timepoint 404: 100%|█| 3995/3995 [31:08:51<00:00, 28.07s/it, data=train, epoch_loss=tensor(1.8557e-05, device='c
+Traceback (most recent call last):
+  File "/home/mmajjani/.conda/envs/LFBplswork/lib/python3.9/site-packages/PIL/Image.py", line 2813, in fromarray
+    mode, rawmode = _fromarray_typemap[typekey]
+KeyError: ((1, 1, 88), '|u1')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/space_lin2/mmajjani/learningFromBrains/learning-from-brains/cnnFeature/ssrl3D.py", line 141, in <module>
+    save_image(saveImg, configs.resultPath + '/image_train_{}_{}.png'.format(epoch,epoch_loss))
+  File "/home/mmajjani/.conda/envs/LFBplswork/lib/python3.9/site-packages/torch/autograd/grad_mode.py", line 27, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/mmajjani/.conda/envs/LFBplswork/lib/python3.9/site-packages/torchvision/utils.py", line 150, in save_image
+    im = Image.fromarray(ndarr)
+  File "/home/mmajjani/.conda/envs/LFBplswork/lib/python3.9/site-packages/PIL/Image.py", line 2815, in fromarray
+    raise TypeError("Cannot handle this data type: %s, %s" % typekey) from e
+TypeError: Cannot handle this data type: (1, 1, 88), |u1
+(LFBplswork) [mmajjani@lin2 learning-from-brains]$
+'''
+So lets take that out and let the model try again
+Also, I ran a fresh original copy of the model to get these results (with the same number of steps and batch size)
+'''
+***** Running Evaluation *****
+  Num examples = 25600
+  Batch size = 256
+{'eval_loss': 0.7148866057395935, 'eval_runtime': 130.8604, 'eval_samples_per_second': 195.628, 'eval_steps_per_second': 0.764, 'epoch': 1.0}
+100%|███████████████████████████████████████████████████████████████████████████████| 1000/1000 [37:32<00:00,  1.31s/it]Saving model checkpoint to results/models/upstream/HCP/GPT_lrs-4_hds-12_embd-768_train-CSM_lr-0001_bs-256_drp-01_2023-01-07_17-12-35/checkpoint-1000
+Trainer.model is not a `PreTrainedModel`, only saving its state dict.
+
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+{'train_runtime': 2253.015, 'train_samples_per_second': 113.626, 'train_steps_per_second': 0.444, 'train_loss': 0.7271906876564026, 'epoch': 1.0}
+100%|███████████████████████████████████████████████████████████████████████████████| 1000/1000 [37:33<00:00,  2.25s/it]
+Saving model checkpoint to results/models/upstream/HCP/GPT_lrs-4_hds-12_embd-768_train-CSM_lr-0001_bs-256_drp-01_2023-01-07_17-12-35/model_final
+Trainer.model is not a `PreTrainedModel`, only saving its state dict.
+'''
+After reading an article on how to loss and accuracy, I found that there is apparently, no mathematical correlation between the two metrics. Perhaps my own reconstruction metric would be most agreeable. I think I would have to find an example else I would probably end up just rewriting a common loss function.
